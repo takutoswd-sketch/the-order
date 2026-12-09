@@ -43,10 +43,19 @@ p,h1,h2,h3{margin:0}button,input{font:inherit}
 #dlg h3{font-family:"Cinzel",serif;font-weight:400;font-size:20px;letter-spacing:.06em;margin-bottom:6px}#dlg label{display:block;font-size:12px;color:#6b7178;margin-top:14px;margin-bottom:4px}
 #dlg input{width:100%;box-sizing:border-box;font-size:18px;letter-spacing:.3em;padding:10px 0;border:0;border-bottom:1px solid #26282b;background:transparent;outline:0}
 #dlg .ac{display:flex;gap:10px;margin-top:20px}#dlg .ac .btn{flex:1}#dlg .ac .g{background:transparent;color:#26282b;border:1px solid #26282b}
+#zm{display:none;position:fixed;inset:0;z-index:80;background:#fff;flex-direction:column}
+#zm.on{display:flex}
+#zm .sc{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;-webkit-overflow-scrolling:touch}
+#zm.big .sc{display:block}
+#zm img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;touch-action:pinch-zoom}
+#zm.big img{max-width:none;max-height:none;width:200%;cursor:zoom-out}
+#zm .bt{position:absolute;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px}
+#zm .bt button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,18,14,.85);color:#fff;font-size:18px;cursor:pointer}
 </style></head><body>
 <div id="lock"><h1>THE ORDER</h1><div id="cards"></div>
 <p class="msg" id="gmsg" style="color:#6b7178;text-align:center"></p></div>
 <div id="view"></div>
+<div id="zm" aria-hidden="true"><div class="sc"><img alt=""></div><div class="bt"><button id="zm-z" aria-label="さらに拡大">＋</button><button id="zm-x" aria-label="閉じる">×</button></div></div>
 <div id="bar"><div class="m"><button id="b-home">レベル選択</button><button id="b-chg">パスワード変更</button><button id="b-mk">マスターキー変更</button><button id="b-lock">ロック</button></div><button id="b-t" aria-label="メニュー">⋯</button></div>
 <div id="dlg"><div class="box"><h3 id="d-t">パスワードを変更</h3><p id="d-d" style="font-size:13px;color:#555">英数字8桁。英字と数字を1つずつ以上入れてください。</p>
 <label>いまのパスワード</label><input id="d-old" type="password" autocomplete="off" maxlength="8">
@@ -89,12 +98,26 @@ function render(){const c=$('#cards');c.innerHTML='';const R=['I','II','III'];
    catch(e){fail(l.id);msg.style.color='#9b2c1d';msg.textContent='パスワードが違います'}
    busy=false;btn.disabled=false};
   btn.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};c.appendChild(el)})}
-function show(html){const v=$('#view');const first=!v.shadowRoot;shadow=v.shadowRoot||v.attachShadow({mode:'open'});shadow.innerHTML=html;
- if(first)shadow.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();
+function show(html){const v=$('#view');const first=!v.shadowRoot;shadow=v.shadowRoot||v.attachShadow({mode:'open'});shadow.innerHTML=html;zoomable();
+ if(first)shadow.addEventListener('click',e=>{const zw=e.target.closest&&e.target.closest('.zw');if(zw){const im=zw.querySelector('img');if(im){e.preventDefault();zOpen(im.src);return}}const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();
   const id=a.getAttribute('href').slice(1);const t=id==='top'?v:shadow.getElementById(id);const dt=a.closest('details');if(dt)dt.removeAttribute('open');
   t&&t.scrollIntoView({behavior:'smooth',block:'start'})});
  $('#lock').style.display='none';v.style.display='block';$('#bar').style.display='flex';window.scrollTo(0,0)}
-function lockAll(){plain='';cur=null;const v=$('#view');if(v.shadowRoot)v.shadowRoot.innerHTML='';v.style.display='none';$('#bar').style.display='none';$('#lock').style.display='block';render();window.scrollTo(0,0)}
+
+const ZCSS='.zw{position:relative;display:block}.zw>img{cursor:zoom-in}.zb{position:absolute;right:6px;bottom:6px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(20,18,14,.72);color:#fff;font-size:15px;line-height:34px;text-align:center;cursor:pointer;padding:0}';
+function zoomable(){const st=document.createElement('style');st.textContent=ZCSS;shadow.appendChild(st);
+ requestAnimationFrame(()=>{shadow.querySelectorAll('img').forEach(im=>{if(im.closest('.zw'))return;const p=im.parentElement;if(!p)return;
+  const cs=getComputedStyle(im);const pw=p.clientWidth||1;const pct=Math.min(100,Math.round(im.offsetWidth/pw*1000)/10);
+  const pd=getComputedStyle(p).display;const w=document.createElement('span');w.className='zw';if(!/grid|flex/.test(pd))w.style.width=pct+'%';w.style.margin=cs.margin;if(cs.border&&cs.borderStyle!=='none'){w.style.border=cs.border;im.style.border='0'}
+  p.insertBefore(w,im);w.appendChild(im);im.style.width='100%';im.style.margin='0';
+  const b=document.createElement('button');b.className='zb';b.type='button';b.setAttribute('aria-label','拡大');b.textContent='⤢';w.appendChild(b)})})}
+function zOpen(src){const z=$('#zm');z.classList.remove('big');z.querySelector('img').src=src;z.classList.add('on');z.setAttribute('aria-hidden','false')}
+function zClose(){const z=$('#zm');z.classList.remove('on','big');z.setAttribute('aria-hidden','true')}
+$('#zm-x').onclick=zClose;$('#zm-z').onclick=()=>{const z=$('#zm');z.classList.toggle('big');$('#zm-z').textContent=z.classList.contains('big')?'－':'＋'};
+$('#zm img').onclick=()=>$('#zm-z').click();
+$('#zm .sc').addEventListener('click',e=>{if(e.target.classList.contains('sc'))zClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')zClose()});
+function lockAll(){zClose();plain='';cur=null;const v=$('#view');if(v.shadowRoot)v.shadowRoot.innerHTML='';v.style.display='none';$('#bar').style.display='none';$('#lock').style.display='block';render();window.scrollTo(0,0)}
 $('#b-home').onclick=lockAll;$('#b-lock').onclick=lockAll;
 function openDlg(md){if(!isOwner)return;mode=md;$('#d-m').textContent='';['#d-old','#d-new','#d-new2'].forEach(s=>{$(s).value='';$(s).maxLength=md==='master'?12:8});
  $('#d-t').textContent=md==='master'?'マスターキーを変更':LV.find(l=>l.id===cur).name+' のパスワードを変更';
