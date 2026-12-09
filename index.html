@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>THE ORDER</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f2efe7"><meta name="apple-mobile-web-app-title" content="THE ORDER"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<style>
+@font-face{font-family:"Cinzel";src:url("fonts/cinzel-latin-400-normal.woff2") format("woff2");font-weight:400 500;font-display:swap}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f2efe7;color:#26282b;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+p,h1,h2,h3{margin:0}button,input{font:inherit}
+.cz{font-family:"Cinzel","Trajan Pro","Times New Roman",serif}
+#lock{max-width:520px;margin:0 auto;padding:120px 32px 60px;min-height:100vh;box-sizing:border-box}
+#lock h1{text-align:center;font-family:"Cinzel","Trajan Pro","Times New Roman",serif;font-weight:400;font-size:36px;letter-spacing:.12em;padding-left:.12em;line-height:1.1}
+#cards{margin-top:84px;border-top:1px solid #e5e0d4}
+.lv{border-bottom:1px solid #e5e0d4}
+.lv .hd{width:100%;display:flex;align-items:baseline;gap:14px;padding:22px 0;min-height:44px;border:0;background:transparent;text-align:left;color:#26282b;cursor:pointer;opacity:.42;transition:opacity 1.6s ease}
+.lv.on .hd{opacity:1}
+.lv .rm{font-family:"Cinzel",serif;font-size:14px;color:#7a5a33;width:22px}
+.lv .nm{font-family:"Cinzel","Trajan Pro",serif;font-size:20px;letter-spacing:.04em}
+.lv .sb{margin-left:auto;font-size:12px;color:#6b7178;text-align:right;line-height:1.5}
+.lv .pane{display:grid;grid-template-rows:0fr;transition:grid-template-rows 1.8s cubic-bezier(.22,.61,.36,1)}
+.lv.on .pane{grid-template-rows:1fr}
+.lv .pane>div{overflow:hidden}
+.lv .in{padding:0 0 24px 36px;opacity:0;transition:opacity .6s ease}
+.lv.on .in{opacity:1;transition:opacity 1.4s ease .45s}
+.lv label{display:block;font-size:11px;letter-spacing:.12em;color:#6b7178}
+.lv .f{display:flex;align-items:center;gap:12px;margin-top:6px}
+.lv input{flex:1;min-width:0;border:0;border-bottom:1px solid #26282b;border-radius:0;background:transparent;font-size:18px;letter-spacing:.4em;padding:8px 0;color:#26282b;outline:0}
+.lv input::placeholder{color:#b3ada0;letter-spacing:.1em;font-size:14px}
+.lv .go{border:0;background:transparent;color:#7a5a33;font-size:14px;letter-spacing:.1em;padding:12px 0 12px 8px;min-height:44px;cursor:pointer;white-space:nowrap}
+.lv .go:disabled{opacity:.4}
+.lv .c{font-size:11px;color:#9aa0a6;margin-top:10px;letter-spacing:.06em}
+.msg{font-size:13px;margin-top:8px;min-height:18px;color:#9b2c1d}
+.btn{background:#26282b;color:#f2efe7;border:0;padding:12px 18px;font-size:15px;cursor:pointer;border-radius:0}
+.btn:disabled{opacity:.4}
+#view{display:none}
+#bar{position:fixed;right:12px;bottom:12px;display:none;flex-direction:column;align-items:flex-end;gap:6px;z-index:50}
+#bar .m{display:none;flex-direction:column;gap:2px;background:rgba(20,18,14,.94);padding:6px;border-radius:16px}
+#bar.open .m{display:flex}
+#b-t{width:40px;height:40px;border-radius:50%;background:rgba(20,18,14,.85);color:#fff;border:0;font-size:18px;cursor:pointer;padding:0}
+#b-chg,#b-mk{display:none}
+#bar .m button{background:none;border:0;color:#fff;font-size:12px;padding:9px 12px;border-radius:99px;cursor:pointer;white-space:nowrap}
+#bar button:active{background:rgba(255,255,255,.18)}
+#dlg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:60;align-items:center;justify-content:center;padding:20px}
+#dlg .box{background:#f2efe7;max-width:400px;width:100%;padding:28px 24px}
+#dlg h3{font-family:"Cinzel",serif;font-weight:400;font-size:20px;letter-spacing:.06em;margin-bottom:6px}#dlg label{display:block;font-size:12px;color:#6b7178;margin-top:14px;margin-bottom:4px}
+#dlg input{width:100%;box-sizing:border-box;font-size:18px;letter-spacing:.3em;padding:10px 0;border:0;border-bottom:1px solid #26282b;background:transparent;outline:0}
+#dlg .ac{display:flex;gap:10px;margin-top:20px}#dlg .ac .btn{flex:1}#dlg .ac .g{background:transparent;color:#26282b;border:1px solid #26282b}
+</style></head><body>
+<div id="lock"><h1>THE ORDER</h1><div id="cards"></div>
+<p class="msg" id="gmsg" style="color:#6b7178;text-align:center"></p></div>
+<div id="view"></div>
+<div id="bar"><div class="m"><button id="b-home">レベル選択</button><button id="b-chg">パスワード変更</button><button id="b-mk">マスターキー変更</button><button id="b-lock">ロック</button></div><button id="b-t" aria-label="メニュー">⋯</button></div>
+<div id="dlg"><div class="box"><h3 id="d-t">パスワードを変更</h3><p id="d-d" style="font-size:13px;color:#555">英数字8桁。英字と数字を1つずつ以上入れてください。</p>
+<label>いまのパスワード</label><input id="d-old" type="password" autocomplete="off" maxlength="8">
+<label>新しいパスワード</label><input id="d-new" type="password" autocomplete="off" maxlength="8">
+<label>新しいパスワード(もう一度)</label><input id="d-new2" type="password" autocomplete="off" maxlength="8">
+<p class="msg" id="d-m"></p><div class="ac"><button class="btn g" id="d-x">やめる</button><button class="btn" id="d-ok">変更する</button></div></div></div>
+<script>
+let isOwner=false;
+const LV=[{id:'beginner',cls:'b',name:'Beginner',sub:'まず1本目'},{id:'navigator',cls:'n',name:'Navigator',sub:'2本目を狙う人。1本目の購入を案内できる人'},{id:'master',cls:'m',name:'Master',sub:'500万円以上。高リスク・高リターン'}];
+const $=s=>document.querySelector(s);const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s)};const unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const PW=/^(?=.*[A-Za-z])(?=.*[0-9])[A-Za-z0-9]{8}$/;const MK=/^(?=.*[A-Za-z])(?=.*[0-9])[A-Za-z0-9]{12}$/;let mode='level';
+let db=null,docs={},cur=null,shadow=null,plain='',busy=false;
+async function key(p,salt,it){const k=await crypto.subtle.importKey('raw',enc.encode(p),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function open(d,p){const k=await key(p,unb(d.salt),d.it);return dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb(d.iv)},k,unb(d.ct)))}
+async function seal(pt,p){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),it=600000;
+ const k=await key(p,salt,it);const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(pt)));
+ return {v:1,it,salt:b64(salt),iv:b64(iv),ct:b64(ct),changedAt:new Date().toISOString().slice(0,10)}}
+// attempt throttle (friction only; the real lock is the encryption)
+const tkey=id=>'ord_t_'+id;
+function tget(id){try{return JSON.parse(localStorage.getItem(tkey(id))||'{}')}catch(e){return {}}}
+function tset(id,o){try{localStorage.setItem(tkey(id),JSON.stringify(o))}catch(e){}}
+function wait(id){const t=tget(id);return t.until&&t.until>Date.now()?Math.ceil((t.until-Date.now())/60000):0}
+function fail(id){const t=tget(id);t.n=(t.n||0)+1;if(t.n>=5){t.until=Date.now()+Math.min(15*Math.pow(2,Math.floor(t.n/5)-1),240)*60000}tset(id,t)}
+function reset(id){tset(id,{})}
+function dataOf(s){if(!s)return null;if(typeof s.exists==='boolean'&&!s.exists)return null;const d=typeof s.data==='function'?s.data():(s.data!==undefined?s.data:s);return d&&d.ct?d:null}
+let sel=0;
+function render(){const c=$('#cards');c.innerHTML='';const R=['I','II','III'];
+ LV.forEach((l,i)=>{const d=docs[l.id];const el=document.createElement('div');el.className='lv'+(i===sel?' on':'');
+  el.innerHTML='<button class="hd" aria-expanded="'+(i===sel)+'"><span class="rm">'+R[i]+'</span><span class="nm">'+l.name+'</span><span class="sb">'+l.sub+'</span></button>'
+   +'<div class="pane"><div><div class="in"><label for="pw-'+l.id+'">パスワード</label><div class="f"><input id="pw-'+l.id+'" type="password" autocomplete="off" maxlength="12" placeholder="英数字8桁"><button class="go">開く →</button></div>'
+   +'<p class="msg"></p><p class="c">'+(d?'最終変更 '+d.changedAt:'読み込み中…')+'</p></div></div></div>';
+  const hd=el.querySelector('.hd'),inp=el.querySelector('input'),btn=el.querySelector('.go'),msg=el.querySelector('.msg');
+  hd.onclick=()=>{sel=i;c.querySelectorAll('.lv').forEach((x,j)=>{x.classList.toggle('on',j===i);x.querySelector('.hd').setAttribute('aria-expanded',j===i)})};
+  const go=async()=>{if(busy)return;const w=wait(l.id);if(w){msg.textContent='しばらく待ってください(約'+w+'分)';return}
+   const dd=docs[l.id];if(!dd){msg.textContent='まだ読み込めていません';return}
+   busy=true;btn.disabled=true;msg.style.color='#6b7178';msg.textContent='確認中…';
+   try{try{plain=await open(dd,inp.value)}catch(e1){if(!dd.m)throw e1;plain=await open(dd.m,inp.value)}reset(l.id);cur=l.id;inp.value='';msg.textContent='';show(plain)}
+   catch(e){fail(l.id);msg.style.color='#9b2c1d';msg.textContent='パスワードが違います'}
+   busy=false;btn.disabled=false};
+  btn.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};c.appendChild(el)})}
+function show(html){const v=$('#view');const first=!v.shadowRoot;shadow=v.shadowRoot||v.attachShadow({mode:'open'});shadow.innerHTML=html;
+ if(first)shadow.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();
+  const id=a.getAttribute('href').slice(1);const t=id==='top'?v:shadow.getElementById(id);const dt=a.closest('details');if(dt)dt.removeAttribute('open');
+  t&&t.scrollIntoView({behavior:'smooth',block:'start'})});
+ $('#lock').style.display='none';v.style.display='block';$('#bar').style.display='flex';window.scrollTo(0,0)}
+function lockAll(){plain='';cur=null;const v=$('#view');if(v.shadowRoot)v.shadowRoot.innerHTML='';v.style.display='none';$('#bar').style.display='none';$('#lock').style.display='block';render();window.scrollTo(0,0)}
+$('#b-home').onclick=lockAll;$('#b-lock').onclick=lockAll;
+function openDlg(md){if(!isOwner)return;mode=md;$('#d-m').textContent='';['#d-old','#d-new','#d-new2'].forEach(s=>{$(s).value='';$(s).maxLength=md==='master'?12:8});
+ $('#d-t').textContent=md==='master'?'マスターキーを変更':LV.find(l=>l.id===cur).name+' のパスワードを変更';
+ $('#d-d').textContent=md==='master'?'英数字12桁。英字と数字を1つずつ以上。3つの段階すべてを開ける鍵です。':'英数字8桁。英字と数字を1つずつ以上入れてください。';$('#dlg').style.display='flex'}
+$('#b-chg').onclick=()=>openDlg('level');$('#b-mk').onclick=()=>openDlg('master');
+$('#d-x').onclick=()=>{$('#dlg').style.display='none'};
+$('#d-ok').onclick=async()=>{if(!isOwner)return;const m=$('#d-m');m.style.color='#9b2c1d';const o=$('#d-old').value,n=$('#d-new').value,n2=$('#d-new2').value;
+ if(mode==='master')return changeMaster(o,n,n2,m);
+ if(!PW.test(n)){m.textContent='英数字8桁(英字と数字を1つずつ以上)にしてください';return}
+ if(n!==n2){m.textContent='新しいパスワードが一致しません';return}
+ if(n===o){m.textContent='いまのパスワードと同じです';return}
+ $('#d-ok').disabled=true;m.style.color='#555';m.textContent='変更中…';
+ try{try{await open(docs[cur],o)}catch(e){m.style.color='#9b2c1d';m.textContent='いまのパスワードが違います';$('#d-ok').disabled=false;return}
+  if(!db){m.style.color='#9b2c1d';m.textContent='この画面では変更を保存できません';$('#d-ok').disabled=false;return}
+  const nd=await seal(plain,n);if(docs[cur].m)nd.m=docs[cur].m;await db.doc('levels/'+cur).set(nd);docs[cur]=nd;
+  m.style.color='#127749';m.textContent='変更しました('+nd.changedAt+')。次回から新しいパスワードで開きます。';setTimeout(()=>{$('#dlg').style.display='none'},1800)}
+ catch(e){m.style.color='#9b2c1d';m.textContent='保存できませんでした。もう一度試してください'}
+ $('#d-ok').disabled=false};
+async function changeMaster(o,n,n2,m){
+ if(!MK.test(n)){m.textContent='英数字12桁(英字と数字を1つずつ以上)にしてください';return}
+ if(n!==n2){m.textContent='新しいマスターキーが一致しません';return}
+ if(n===o){m.textContent='いまのマスターキーと同じです';return}
+ if(LV.some(l=>!docs[l.id]||!docs[l.id].m)){m.textContent='まだ読み込めていません';return}
+ $('#d-ok').disabled=true;m.style.color='#555';m.textContent='変更中…(少し時間がかかります)';
+ try{const pts=[];try{for(const l of LV)pts.push(await open(docs[l.id].m,o))}catch(e){m.style.color='#9b2c1d';m.textContent='いまのマスターキーが違います';$('#d-ok').disabled=false;return}
+  if(!db){m.style.color='#9b2c1d';m.textContent='この画面では変更を保存できません';$('#d-ok').disabled=false;return}
+  const today=new Date().toISOString().slice(0,10);
+  for(let i=0;i<LV.length;i++){const l=LV[i];const s2=await seal(pts[i],n);const nd=Object.assign({},docs[l.id],{m:{v:1,it:s2.it,salt:s2.salt,iv:s2.iv,ct:s2.ct},mChangedAt:today});await db.doc('levels/'+l.id).set(nd);docs[l.id]=nd}
+  m.style.color='#127749';m.textContent='変更しました('+today+')。次回から新しいマスターキーで開きます。';setTimeout(()=>{$('#dlg').style.display='none'},1800)}
+ catch(e){m.style.color='#9b2c1d';m.textContent='保存できませんでした。もう一度試してください'}
+ $('#d-ok').disabled=false}
+(async()=>{render();const g=$('#gmsg');
+ try{db=await claude.use('db')}catch(e){db=null}
+ try{const u=await claude.use('user');isOwner=!!(u&&await u.isOwner())}catch(e){isOwner=false}
+ $('#b-chg').style.display=isOwner?'block':'none';$('#b-mk').style.display=isOwner?'block':'none';
+ for(const l of LV){let d=null;try{if(db)d=dataOf(await db.doc('levels/'+l.id).get())}catch(e){d=null}
+  if(!d){try{const r=await fetch('levels/'+l.id+'.json');if(r.ok){const j=await r.json();if(j&&j.ct)d=j}}catch(e){}}
+  if(d)docs[l.id]=d}
+ if(!Object.keys(docs).length)g.textContent='読み込めませんでした。開き直してください。';
+ render()})();
+document.getElementById('b-t').onclick=()=>document.getElementById('bar').classList.toggle('open');
+document.querySelectorAll('#bar .m button').forEach(b=>b.addEventListener('click',()=>document.getElementById('bar').classList.remove('open')));
+</script></body></html>
