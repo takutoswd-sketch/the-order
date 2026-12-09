@@ -154,7 +154,7 @@ async function changeMaster(o,n,n2,m){
  try{const u=await claude.use('user');isOwner=!!(u&&await u.isOwner())}catch(e){isOwner=false}
  $('#b-chg').style.display=isOwner?'block':'none';$('#b-mk').style.display=isOwner?'block':'none';
  for(const l of LV){let d=null;try{if(db)d=dataOf(await db.doc('levels/'+l.id).get())}catch(e){d=null}
-  if(!d){try{const r=await fetch('levels/'+l.id+'.json');if(r.ok){const j=await r.json();if(j&&j.ct)d=j}}catch(e){}}
+  if(!d){try{const r=await fetch('levels/'+l.id+'.json',{cache:'no-cache'});if(r.ok){const j=await r.json();if(j&&j.ct)d=j}}catch(e){}}
   if(d)docs[l.id]=d}
  if(!Object.keys(docs).length)g.textContent='読み込めませんでした。開き直してください。';
  render()})();
