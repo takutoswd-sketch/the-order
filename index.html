@@ -31,6 +31,8 @@ p,h1,h2,h3{margin:0}button,input{font:inherit}
 .btn{background:#26282b;color:#f2efe7;border:0;padding:12px 18px;font-size:15px;cursor:pointer;border-radius:0}
 .btn:disabled{opacity:.4}
 #view{display:none}
+#back{position:fixed;left:12px;top:12px;z-index:50;display:none;background:rgba(20,18,14,.88);color:#fff;border:0;border-radius:99px;font-size:13px;font-weight:700;padding:9px 14px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#back:active{background:rgba(20,18,14,1)}
 #bar{position:fixed;right:12px;bottom:12px;display:none;flex-direction:column;align-items:flex-end;gap:6px;z-index:50}
 #bar .m{display:none;flex-direction:column;gap:2px;background:rgba(20,18,14,.94);padding:6px;border-radius:16px}
 #bar.open .m{display:flex}
@@ -56,7 +58,7 @@ p,h1,h2,h3{margin:0}button,input{font:inherit}
 <p class="msg" id="gmsg" style="color:#6b7178;text-align:center"></p></div>
 <div id="view"></div>
 <div id="zm" aria-hidden="true"><div class="sc"><img alt=""></div><div class="bt"><button id="zm-z" aria-label="さらに拡大">＋</button><button id="zm-x" aria-label="閉じる">×</button></div></div>
-<div id="bar"><div class="m"><button id="b-home">レベル選択</button><button id="b-chg">パスワード変更</button><button id="b-mk">マスターキー変更</button><button id="b-lock">ロック</button></div><button id="b-t" aria-label="メニュー">⋯</button></div>
+<button id="back" aria-label="レベル選択に戻る">← 選択画面へ</button><div id="bar"><div class="m"><button id="b-home">レベル選択</button><button id="b-chg">パスワード変更</button><button id="b-mk">マスターキー変更</button><button id="b-lock">ロック</button></div><button id="b-t" aria-label="メニュー">⋯</button></div>
 <div id="dlg"><div class="box"><h3 id="d-t">パスワードを変更</h3><p id="d-d" style="font-size:13px;color:#555">英数字8桁。英字と数字を1つずつ以上入れてください。</p>
 <label>いまのパスワード</label><input id="d-old" type="password" autocomplete="off" maxlength="8">
 <label>新しいパスワード</label><input id="d-new" type="password" autocomplete="off" maxlength="8">
@@ -102,7 +104,7 @@ function show(html){const v=$('#view');const first=!v.shadowRoot;shadow=v.shadow
  if(first)shadow.addEventListener('click',e=>{const zw=e.target.closest&&e.target.closest('.zw');if(zw){const im=zw.querySelector('img');if(im){e.preventDefault();zOpen(im.src);return}}const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();
   const id=a.getAttribute('href').slice(1);const t=id==='top'?v:shadow.getElementById(id);const dt=a.closest('details');if(dt)dt.removeAttribute('open');
   t&&t.scrollIntoView({behavior:'smooth',block:'start'})});
- $('#lock').style.display='none';v.style.display='block';$('#bar').style.display='flex';window.scrollTo(0,0)}
+ $('#lock').style.display='none';v.style.display='block';$('#bar').style.display='flex';$('#back').style.display='block';window.scrollTo(0,0)}
 
 const ZCSS='.zw{position:relative;display:block}.zw>img{cursor:zoom-in}.zb{position:absolute;right:6px;bottom:6px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(20,18,14,.72);color:#fff;font-size:15px;line-height:34px;text-align:center;cursor:pointer;padding:0}';
 function zoomable(){const st=document.createElement('style');st.textContent=ZCSS;shadow.appendChild(st);
@@ -117,8 +119,8 @@ $('#zm-x').onclick=zClose;$('#zm-z').onclick=()=>{const z=$('#zm');z.classList.t
 $('#zm img').onclick=()=>$('#zm-z').click();
 $('#zm .sc').addEventListener('click',e=>{if(e.target.classList.contains('sc'))zClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')zClose()});
-function lockAll(){zClose();plain='';cur=null;const v=$('#view');if(v.shadowRoot)v.shadowRoot.innerHTML='';v.style.display='none';$('#bar').style.display='none';$('#lock').style.display='block';render();window.scrollTo(0,0)}
-$('#b-home').onclick=lockAll;$('#b-lock').onclick=lockAll;
+function lockAll(){zClose();plain='';cur=null;const v=$('#view');if(v.shadowRoot)v.shadowRoot.innerHTML='';v.style.display='none';$('#bar').style.display='none';$('#back').style.display='none';$('#lock').style.display='block';render();window.scrollTo(0,0)}
+$('#b-home').onclick=lockAll;$('#back').onclick=lockAll;$('#b-lock').onclick=lockAll;
 function openDlg(md){if(!isOwner)return;mode=md;$('#d-m').textContent='';['#d-old','#d-new','#d-new2'].forEach(s=>{$(s).value='';$(s).maxLength=md==='master'?12:8});
  $('#d-t').textContent=md==='master'?'マスターキーを変更':LV.find(l=>l.id===cur).name+' のパスワードを変更';
  $('#d-d').textContent=md==='master'?'英数字12桁。英字と数字を1つずつ以上。3つの段階すべてを開ける鍵です。':'英数字8桁。英字と数字を1つずつ以上入れてください。';$('#dlg').style.display='flex'}
