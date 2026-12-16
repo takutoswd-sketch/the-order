@@ -1,0 +1,250 @@
+{
+ "updated": "2026-12-16",
+ "note": "THE ORDERの公開値。buy=未使用品買取相場(万円)、list=定価(万円)。差=buy-list はページ側で計算する。各itemのpageは pages のキー。",
+ "pages": {
+  "op": {
+   "url": "https://rolex-ringo.com/2026-5op/",
+   "date": "2026-12-12",
+   "name": "オイスターパーペチュアル編"
+  },
+  "dj": {
+   "url": "https://rolex-ringo.com/2026-5-2-3/",
+   "date": "2026-11-29",
+   "name": "デイトジャスト41編"
+  },
+  "pro": {
+   "url": "https://rolex-ringo.com/2026-5-2-1/",
+   "date": "2026-11-29",
+   "name": "プロフェッショナル ステンレス×コンビ編"
+  },
+  "gold": {
+   "url": "https://rolex-ringo.com/2026-5-2-3-2/",
+   "date": "2026-11-18",
+   "name": "デイトナ 金無垢編"
+  }
+ },
+ "items": {
+  "op41-candypink": {
+   "label": "オイスターパーペチュアル41 キャンディピンク 134300",
+   "page": "op",
+   "list": 104.5,
+   "buy": 160.0
+  },
+  "op41-pistachio": {
+   "label": "オイスターパーペチュアル41 ピスタチオ 134300",
+   "page": "op",
+   "list": 104.5,
+   "buy": 155.0
+  },
+  "op41-green": {
+   "label": "オイスターパーペチュアル41 グリーン 134300",
+   "page": "op",
+   "list": 104.5,
+   "buy": 155.0
+  },
+  "op41-lavender": {
+   "label": "オイスターパーペチュアル41 ラベンダー 134300",
+   "page": "op",
+   "list": 104.5,
+   "buy": 150.0
+  },
+  "op41-blue": {
+   "label": "オイスターパーペチュアル41 ブルー 134300",
+   "page": "op",
+   "list": 104.5,
+   "buy": 142.0
+  },
+  "op41-beige": {
+   "label": "オイスターパーペチュアル41 ベージュ 134300",
+   "page": "op",
+   "list": 104.5,
+   "buy": 140.0
+  },
+  "op41-silver": {
+   "label": "オイスターパーペチュアル41 シルバー 134300",
+   "page": "op",
+   "list": 104.5,
+   "buy": 135.0
+  },
+  "op41-black": {
+   "label": "オイスターパーペチュアル41 ブラック 134300",
+   "page": "op",
+   "list": 104.5,
+   "buy": 130.0
+  },
+  "ym40-blue": {
+   "label": "ヨットマスター40 ブライトブルー 126622",
+   "page": "pro",
+   "list": 196.02,
+   "buy": 229.0
+  },
+  "dj41-mint-jub": {
+   "label": "デイトジャスト41 ミントグリーン(ジュビリー)",
+   "page": "dj",
+   "list": 176.44,
+   "buy": 262.0
+  },
+  "dj41-slateroman-jub": {
+   "label": "デイトジャスト41 スレートローマン(ジュビリー)",
+   "page": "dj",
+   "list": 176.44,
+   "buy": 252.0
+  },
+  "dj41-blue-jub": {
+   "label": "デイトジャスト41 ブルー(ジュビリー)",
+   "page": "dj",
+   "list": 176.44,
+   "buy": 237.0
+  },
+  "exp2-white": {
+   "label": "エクスプローラー2 ホワイト",
+   "page": "pro",
+   "list": 157.63,
+   "buy": 197.0
+  },
+  "exp40": {
+   "label": "エクスプローラー40",
+   "page": "pro",
+   "list": 124.19,
+   "buy": 154.0
+  },
+  "exp2-black": {
+   "label": "エクスプローラー2 ブラック",
+   "page": "pro",
+   "list": 157.63,
+   "buy": 173.0
+  },
+  "combi-126503g": {
+   "label": "デイトナ 8P 126503G",
+   "page": "pro",
+   "list": 395.23,
+   "buy": 450
+  },
+  "combi-126713grnr": {
+   "label": "GMTマスター YGコンビ 126713GRNR",
+   "page": "pro",
+   "list": 303.05,
+   "buy": 348
+  },
+  "combi-126503-bk": {
+   "label": "デイトナ コンビ ブラック 126503",
+   "page": "pro",
+   "list": 364.21,
+   "buy": 405
+  },
+  "combi-126711chnr": {
+   "label": "GMTマスター EGコンビ 126711CHNR",
+   "page": "pro",
+   "list": 298.1,
+   "buy": 329
+  },
+  "combi-126503-gw": {
+   "label": "デイトナ コンビ ゴールデン/ホワイト 126503",
+   "page": "pro",
+   "list": 364.21,
+   "buy": 390
+  },
+  "combi-126613ln": {
+   "label": "サブマリーナー コンビ ブラック 126613LN",
+   "page": "pro",
+   "list": 288.31,
+   "buy": 307
+  },
+  "combi-126613lb": {
+   "label": "サブマリーナー コンビ ブルー 126613LB",
+   "page": "pro",
+   "list": 288.31,
+   "buy": 302
+  },
+  "day-126500ln-white": {
+   "label": "デイトナ ステンレス 白 126500LN",
+   "page": "pro",
+   "list": 249.92,
+   "buy": 555
+  },
+  "day-126500ln-black": {
+   "label": "デイトナ ステンレス 黒 126500LN",
+   "page": "pro",
+   "list": 249.92,
+   "buy": 450
+  },
+  "dayg-126509-8p": {
+   "label": "デイトナ WG 8P 126509",
+   "page": "gold",
+   "list": 908.93,
+   "buy": 845
+  },
+  "dayg-126518ln-turquoise": {
+   "label": "デイトナ 126518LN ターコイズ",
+   "page": "gold",
+   "list": 632.94,
+   "buy": 1485
+  },
+  "dayg-126506-iceblue": {
+   "label": "デイトナ 126506 アイスブルー",
+   "page": "gold",
+   "list": 1254.44,
+   "buy": 1910
+  },
+  "dayg-126506a-iceblue-baguette": {
+   "label": "デイトナ 126506A アイスブルー バケット",
+   "page": "gold",
+   "list": 1352.45,
+   "buy": 2130
+  },
+  "dayg-126508-green-golden": {
+   "label": "デイトナ 126508 グリーン＆ゴールデン",
+   "page": "gold",
+   "list": 819.94,
+   "buy": 1385
+  },
+  "dayg-126518ln-golden-black": {
+   "label": "デイトナ 126518LN ゴールデン＆ブラック",
+   "page": "gold",
+   "list": 632.94,
+   "buy": 965
+  },
+  "dayg-126508-golden-black": {
+   "label": "デイトナ 126508 ゴールデン＆ブラック",
+   "page": "gold",
+   "list": 819.94,
+   "buy": 1085
+  },
+  "dayg-126519ln-steel-black": {
+   "label": "デイトナ 126519LN スチール＆ブラック",
+   "page": "gold",
+   "list": 665.61,
+   "buy": 885
+  },
+  "dayg-126518ln-golden": {
+   "label": "デイトナ 126518LN ゴールデン",
+   "page": "gold",
+   "list": 632.94,
+   "buy": 835
+  },
+  "dayg-126515ln-sundust-black": {
+   "label": "デイトナ 126515LN サンダスト＆ブラック",
+   "page": "gold",
+   "list": 665.61,
+   "buy": 820
+  },
+  "dayg-126508-white": {
+   "label": "デイトナ 126508 ホワイト",
+   "page": "gold",
+   "list": 819.94,
+   "buy": 855
+  },
+  "dayg-126509-blue": {
+   "label": "デイトナ 126509 ブルー",
+   "page": "gold",
+   "list": 877.91,
+   "buy": 895
+  },
+  "dayg-126509-black-steel": {
+   "label": "デイトナ 126509 ブラック＆スチール",
+   "page": "gold",
+   "list": 877.91,
+   "buy": 815
+  }
+ }
+}

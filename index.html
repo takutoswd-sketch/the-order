@@ -100,7 +100,18 @@ function render(){const c=$('#cards');c.innerHTML='';const R=['I','II','III'];
    catch(e){fail(l.id);msg.style.color='#9b2c1d';msg.textContent='パスワードが違います'}
    busy=false;btn.disabled=false};
   btn.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};c.appendChild(el)})}
-function show(html){const v=$('#view');const first=!v.shadowRoot;shadow=v.shadowRoot||v.attachShadow({mode:'open'});shadow.innerHTML=html;zoomable();
+let RATES=null;
+const RATES_P=fetch('rates.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{RATES=j;return j}).catch(()=>null);
+function rfmt(v,f){if(f==='d'||f==='dr'){const x=f==='dr'?Math.round(v):Math.round(v*10)/10;const s=x>0?'+':x<0?'−':'±';return s+String(Math.abs(x))+'万'}
+if(f==='b0'||f==='l0')return Math.round(v).toLocaleString('ja-JP')+'万';return String(Math.round(v*100)/100)+'万'}
+function applyRates(){if(!RATES||!shadow)return;const it=RATES.items||{},pg=RATES.pages||{};
+shadow.querySelectorAll('.rv').forEach(e=>{const f=e.dataset.f;try{
+if(f==='r'){const ds=e.dataset.ks.split(',').map(k=>it[k]).filter(Boolean).map(o=>o.buy-o.list);if(ds.length)e.textContent='+'+Math.round(Math.min(...ds))+'〜'+Math.round(Math.max(...ds))+'万';return}
+const o=it[e.dataset.k];if(!o||typeof o.buy!=='number'||typeof o.list!=='number')return;
+const v={d:o.buy-o.list,dr:o.buy-o.list,b0:o.buy,b2:o.buy,l0:o.list,l2:o.list}[f];if(v===undefined)return;e.textContent=rfmt(v,f);
+const td=e.closest('td');if(td&&(f==='d'||f==='dr')&&(td.classList.contains('p')||td.classList.contains('m'))){td.classList.toggle('p',v>0);td.classList.toggle('m',v<=0)}}catch(_){}});
+shadow.querySelectorAll('.rd').forEach(e=>{const p=pg[e.dataset.p];if(!p||!/^\d{4}-\d{2}-\d{2}$/.test(p.date||''))return;e.textContent=e.dataset.m==='1'?(+p.date.slice(5,7))+'/'+(+p.date.slice(8)):p.date})}
+function show(html){const v=$('#view');const first=!v.shadowRoot;shadow=v.shadowRoot||v.attachShadow({mode:'open'});shadow.innerHTML=html;zoomable();applyRates();RATES_P.then(applyRates);
  if(first)shadow.addEventListener('click',e=>{const zw=e.target.closest&&e.target.closest('.zw');if(zw){const im=zw.querySelector('img');if(im){e.preventDefault();zOpen(im.src);return}}const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();
   const id=a.getAttribute('href').slice(1);const t=id==='top'?v:shadow.getElementById(id);const dt=a.closest('details');if(dt)dt.removeAttribute('open');
   t&&t.scrollIntoView({behavior:'smooth',block:'start'})});
